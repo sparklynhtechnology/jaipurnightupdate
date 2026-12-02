@@ -15,19 +15,27 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch public Instagram profile stats
         run: |
-          ok=0; code=0
-          for i in 1 2 3; do
-            code=$(curl -s -o ig.json -w "%{http_code}" \
-              -H "x-ig-app-id: 936619743392459" \
-              -H "User-Agent: Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36" \
-              -H "Accept: application/json" \
-              "https://i.instagram.com/api/v1/users/web_profile_info/?username=jaipurnightupdate") || true
-            if [ "$code" = "200" ] && jq -e '.data.user.edge_followed_by.count' ig.json >/dev/null 2>&1; then ok=1; break; fi
-            sleep 20
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          f=""; p=""
+          for host in www.instagram.com i.instagram.com; do
+            code=$(curl -s -o ig.json -w "%{http_code}" -H "x-ig-app-id: 936619743392459" -H "User-Agent: $UA" \
+              "https://$host/api/v1/users/web_profile_info/?username=jaipurnightupdate") || true
+            echo "$host api -> $code"
+            if [ "$code" = "200" ] && jq -e '.data.user.edge_followed_by.count' ig.json >/dev/null 2>&1; then
+              f=$(jq '.data.user.edge_followed_by.count' ig.json); p=$(jq '.data.user.edge_owner_to_timeline_media.count' ig.json); break
+            fi
           done
-          if [ "$ok" != "1" ]; then echo "Instagram ne data nahi diya (HTTP $code). Purane numbers rahenge."; exit 0; fi
-          f=$(jq '.data.user.edge_followed_by.count' ig.json)
-          p=$(jq '.data.user.edge_owner_to_timeline_media.count' ig.json)
+          if [ -z "$f" ]; then
+            # fallback: profile page meta description "1,290 Followers, 1 Following, 48 Posts"
+            curl -sL -A "facebookexternalhit/1.1" "https://www.instagram.com/jaipurnightupdate/" -o page.html || true
+            desc=$(grep -oE '[0-9.,KkMm]+ Followers, [0-9.,KkMm]+ Following, [0-9.,KkMm]+ Posts' page.html | head -1)
+            echo "meta -> $desc"
+            if [ -n "$desc" ]; then
+              f=$(echo "$desc" | sed -E 's/^([0-9.,KkMm]+) Followers.*/\1/' | tr -d ,)
+              p=$(echo "$desc" | sed -E 's/.* ([0-9.,KkMm]+) Posts/\1/' | tr -d ,)
+            fi
+          fi
+          if [ -z "$f" ] || ! [[ "$f" =~ ^[0-9]+$ ]] || ! [[ "$p" =~ ^[0-9]+$ ]]; then echo "Instagram ne data nahi diya. Purane numbers rahenge."; exit 0; fi
           fmt() { python3 -c "import sys;print(format(int(sys.argv[1]),','))" "$1"; }
           m=$(TZ=Asia/Kolkata date +"%B %Y")
           printf '{"followers": "%s+", "posts": "%s+", "updated": "%s"}\n' "$(fmt $f)" "$(fmt $p)" "$m" > stats.json
