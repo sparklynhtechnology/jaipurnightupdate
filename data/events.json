@@ -1,0 +1,76 @@
+{
+ "status": [
+  {
+   "match": "jubin\\s*nautiyal",
+   "label": "POSTPONED",
+   "schema": "EventPostponed",
+   "note": "Nayi date jaldi announce hogi · Updates ke liye Instagram follow karo"
+  }
+ ],
+ "events": [
+  {
+   "start": "2026-12-12",
+   "end": "",
+   "title": "Lakhwinder Wadali · Heritage of Sufism India Tour",
+   "venue": "Deep Smriti Auditorium, Mansarovar, Jaipur",
+   "note": "7:00 PM · Tickets: BookMyShow",
+   "url": ""
+  },
+  {
+   "start": "2026-12-13",
+   "end": "",
+   "title": "The Artract Festival 2026",
+   "venue": "Jawahar Kala Kendra, JLN Marg, Jaipur",
+   "note": "11:00 AM onwards",
+   "url": "https://www.instagram.com/artractfestival/"
+  },
+  {
+   "start": "2026-12-18",
+   "end": "2026-12-20",
+   "title": "Vedanta Jaigarh Heritage Festival 2026",
+   "venue": "Jaigarh Fort, Amer, Jaipur",
+   "note": "Music, crafts & heritage",
+   "url": "https://www.jaigarhheritagefestival.com"
+  },
+  {
+   "start": "2026-12-18",
+   "end": "2026-12-20",
+   "title": "SHIFT 2026 · Chaar Diwari live",
+   "venue": "Birla Auditorium, Jaipur",
+   "note": "Music festival",
+   "url": "https://www.instagram.com/shift.festival/"
+  },
+  {
+   "start": "2026-12-24",
+   "end": "2026-12-26",
+   "title": "The Winter Flea Jaipur · Polar Express edition",
+   "venue": "Birla Auditorium, Jaipur",
+   "note": "Tickets: register.thewinterflea.com",
+   "url": "https://register.thewinterflea.com/"
+  },
+  {
+   "start": "2026-12-31",
+   "end": "",
+   "title": "Jubin Nautiyal · New Year’s Eve",
+   "venue": "JECC, Jaipur",
+   "note": "by Gulabi Events",
+   "url": ""
+  },
+  {
+   "start": "2027-01-30",
+   "end": "",
+   "title": "Shreya Ghoshal · The Unstoppable Tour",
+   "venue": "JECC, Jaipur",
+   "note": "",
+   "url": ""
+  },
+  {
+   "start": "2027-02-07",
+   "end": "",
+   "title": "Arijit Singh · India Tour 2027",
+   "venue": "JECC, Jaipur",
+   "note": "Tickets: thumpN",
+   "url": ""
+  }
+ ]
+}
